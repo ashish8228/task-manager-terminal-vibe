@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+.add-task-wrapper {
+    min-height: calc(100vh - 70px);
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    padding: 2rem;
+}
+
+.add-task-card {
+    background: #0f0f0f;
+    border: 1px solid #1f1f1f;
+    border-radius: 10px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    overflow: hidden;
+}
+
+.add-task-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff2222 40%, #ff2222 60%, transparent);
+    opacity: 0.7;
+}
+
+.add-task-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #e0e0e0;
+    text-align: center;
+    margin: 0 0 2rem 0;
+    letter-spacing: -0.02em;
+}
+
+.add-task-title .prefix {
+    color: #ff2222;
+    margin-right: 4px;
+}
+
+.field-group {
+    margin-bottom: 1.4rem;
+}
+
+.field-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #939393;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.field-label::before {
+    content: '// ';
+    color: #ff2222;
+    opacity: 0.8;
+}
+
+.task-input,
+.task-textarea {
+    width: 100%;
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: #e0e0e0;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    box-sizing: border-box;
+    resize: none;
+}
+
+.task-input::placeholder,
+.task-textarea::placeholder {
+    color: #3a3a3a;
+    font-style: italic;
+}
+
+.task-input:focus,
+.task-textarea:focus {
+    border-color: #ff2222;
+    background: #111;
+    box-shadow: 0 0 0 3px rgba(255, 34, 34, 0.08);
+}
+
+.task-textarea {
+    height: 110px;
+    line-height: 1.6;
+}
+
+.char-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: #3a3a3a;
+    text-align: right;
+    margin-top: 0.3rem;
+    transition: color 0.15s;
+}
+
+.char-hint.active {
+    color: #ff2222;
+    opacity: 0.7;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.85rem 1rem;
+    background: #ff2222;
+    border: none;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    position: relative;
+    overflow: hidden;
+}
+
+.submit-btn::before {
+    content: '+ ';
+    opacity: 0.8;
+}
+
+.submit-btn:hover {
+    background: #e01c1c;
+    box-shadow: 0 4px 20px rgba(255, 34, 34, 0.25);
+    transform: translateY(-1px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+    background: #c01818;
+}
+
+.submit-btn:disabled {
+    background: #2a2a2a;
+    color: #555;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 420px) {
+    .add-task-card {
+        padding: 2rem 1.25rem;
+    }
+
+    .add-task-title {
+        font-size: 1.4rem;
+    }
+}
